@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adhiparasakthi Engineering College - Login</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        linear-gradient(135deg, rgba(190, 0, 0, 0.95), rgba(255, 70, 50, 0.85)),
+        #b30000;
+      overflow: hidden;
+    }
+
+    /* Decorative circles */
+    body::before,
+    body::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      z-index: 0;
+    }
+
+    body::before {
+      width: 450px;
+      height: 450px;
+      top: -180px;
+      left: -150px;
+    }
+
+    body::after {
+      width: 550px;
+      height: 550px;
+      bottom: -250px;
+      right: -180px;
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 1;
+      width: 900px;
+      max-width: 94%;
+      min-height: 540px;
+      display: flex;
+      background: #fff;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Left section */
+    .branding {
+      width: 50%;
+      background: linear-gradient(160deg, #a90000, #d71919);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 245px;
+      height: 245px;
+      object-fit: contain;
+      background: white;
+      border-radius: 50%;
+      padding: 8px;
+      margin-bottom: 25px;
+    }
+
+    .branding h1 {
+      font-size: 25px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .branding h2 {
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    .motto {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      opacity: 0.95;
+    }
+
+    /* Right section */
+    .login-section {
+      width: 50%;
+      padding: 55px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-section h2 {
+      color: #a90000;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 35px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      color: #444;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .input-box {
+      position: relative;
+    }
+
+    .input-box span {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #b00000;
+      font-size: 18px;
+    }
+
+    .input-box input {
+      width: 100%;
+      height: 50px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 0 15px 0 45px;
+      outline: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .input-box input:focus {
+      border-color: #c00000;
+      box-shadow: 0 0 0 3px rgba(192, 0, 0, 0.08);
+    }
+
+    .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 5px 0 25px;
+      font-size: 13px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #666;
+    }
+
+    .remember input {
+      accent-color: #b00000;
+    }
+
+    .forgot {
+      color: #b00000;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .forgot:hover {
+      text-decoration: underline;
+    }
+
+    .login-btn {
+      width: 100%;
+      height: 52px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #a90000, #d71919);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(169, 0, 0, 0.3);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    .footer {
+      text-align: center;
+      color: #999;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    /* Mobile */
+    @media (max-width: 700px) {
+      body {
+        padding: 20px;
+      }
+
+      .login-container {
+        flex-direction: column;
+        width: 100%;
+        max-width: 430px;
+      }
+
+      .branding {
+        width: 100%;
+        min-height: 330px;
+        padding: 25px;
+      }
+
+      .logo {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 15px;
+      }
+
+      .branding h1 {
+        font-size: 18px;
+      }
+
+      .branding h2 {
+        font-size: 12px;
+      }
+
+      .motto {
+        font-size: 11px;
+      }
+
+      .login-section {
+        width: 100%;
+        padding: 35px 30px;
+      }
+
+      .login-section h2 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+
+    <!-- College Branding -->
+    <div class="branding">
+
+      <!-- Put your uploaded logo in the same folder and name it logo.png -->
+      <img src="logo.png" alt="Adhiparasakthi Engineering College Logo" class="logo">
+
+      <h1>Adhiparasakthi Engineering College</h1>
+      <h2>Melmaruvathur</h2>
+
+      <div class="motto">
+        STUDY | SPIRITUALITY | SERVICE
+      </div>
+
+    </div>
+
+    <!-- Login Form -->
+    <div class="login-section">
+
+      <h2>Welcome Back!</h2>
+      <p class="subtitle">
+        Login to access your college portal
+      </p>
+
+      <form id="loginForm">
+
+        <div class="input-group">
+          <label for="username">Username / Register Number</label>
+
+          <div class="input-box">
+            <span>👤</span>
+            <input
+              type="text"
+              id="username"
+              placeholder="Enter your username"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+
+          <div class="input-box">
+            <span>🔒</span>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="options">
+
+          <label class="remember">
+            <input type="checkbox" id="remember">
+            Remember me
+          </label>
+
+          <a href="#" class="forgot">
+            Forgot Password?
+          </a>
+
+        </div>
+
+        <button type="submit" class="login-btn">
+          Login
+        </button>
+
+      </form>
+
+      <div class="footer">
+        © 2026 Adhiparasakthi Engineering College
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      if (username && password) {
+        alert("Login submitted successfully!");
+        
+        // Connect your backend/API here
+        // Example:
+        // window.location.href = "dashboard.html";
+      }
+    });
+  </script>
+
+</body>
+</html>
